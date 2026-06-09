@@ -3,58 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מבט נוסף</title>
-
+  <title>מפת מחשבה</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f4f6f8;
+      background: linear-gradient(180deg, #f3f7fb, #eef3f1);
       margin: 0;
       padding: 20px;
-      color: #222;
+      color: #1f2937;
     }
 
     .container {
-      max-width: 850px;
+      max-width: 920px;
       margin: auto;
       background: #ffffff;
-      padding: 24px;
-      border-radius: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 26px;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
     }
 
     h1 {
       text-align: center;
       margin-bottom: 8px;
-      color: #1f2937;
+      font-size: 34px;
     }
 
     .subtitle {
       text-align: center;
-      color: #666;
+      color: #667085;
       margin-bottom: 28px;
       line-height: 1.6;
     }
 
-    .section-auto {
-      background: #eef5ff;
-      border: 1px solid #cfe0ff;
-      border-radius: 16px;
-      padding: 20px;
+    .section {
+      border-radius: 18px;
+      padding: 22px;
       margin-top: 22px;
     }
 
-    .section-alt {
+    .auto {
+      background: #eef5ff;
+      border: 1px solid #cfe0ff;
+    }
+
+    .alt {
       background: #eefcf4;
       border: 1px solid #ccefd9;
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 22px;
     }
 
     h2 {
       margin-top: 0;
-      color: #243447;
+      font-size: 24px;
     }
 
     label {
@@ -65,7 +64,7 @@
 
     .hint {
       font-size: 14px;
-      color: #666;
+      color: #667085;
       margin-top: 5px;
       line-height: 1.5;
     }
@@ -74,16 +73,16 @@
       width: 100%;
       box-sizing: border-box;
       margin-top: 8px;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid #d0d5dd;
       font-size: 16px;
       font-family: Arial, sans-serif;
-      background: #ffffff;
+      background: #fff;
     }
 
     textarea {
-      min-height: 95px;
+      min-height: 96px;
       resize: vertical;
     }
 
@@ -96,31 +95,82 @@
 
     button {
       border: none;
-      border-radius: 10px;
-      padding: 13px 18px;
+      border-radius: 12px;
+      padding: 14px 20px;
       font-size: 16px;
       cursor: pointer;
-      background: #2f6fed;
+      background: #2563eb;
       color: white;
+      font-weight: bold;
     }
 
-    button.secondary {
-      background: #666;
-    }
-
-    button.danger {
-      background: #b94a48;
-    }
+    button.secondary { background: #475467; }
+    button.danger { background: #b42318; }
 
     #output {
-      margin-top: 24px;
-      background: #f7f9ff;
-      border: 1px solid #cddcff;
-      border-radius: 14px;
+      display: none;
+      margin-top: 28px;
+    }
+
+    .summary-title {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 26px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card.auto-card {
+      border-top: 6px solid #2563eb;
+    }
+
+    .card.alt-card {
+      border-top: 6px solid #16a34a;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .item {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #eef2f7;
+    }
+
+    .item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #344054;
+    }
+
+    .item div {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #475467;
+    }
+
+    .full-summary {
+      margin-top: 20px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
       padding: 18px;
       white-space: pre-wrap;
       line-height: 1.7;
-      display: none;
     }
 
     .save-note {
@@ -129,20 +179,29 @@
       color: #777;
       text-align: center;
     }
+
+    @media (max-width: 750px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+    }
   </style>
 </head>
 
 <body>
   <div class="container">
-    <h1>מבט נוסף</h1>
-
+    <h1>מפת מחשבה</h1>
     <div class="subtitle">
       כלי קצר להתבוננות על מצב, מחשבות, רגשות, התנהגות ותוצאה.<br>
       אפשר למלא לבד, ובהמשך להשלים יחד עם המטפל.
     </div>
 
-    <div class="section-auto">
-      <h2>מה עבר עליי ברגע הזה?</h2>
+    <div class="section auto">
+      <h2>התגובה האוטומטית</h2>
 
       <label>תאריך</label>
       <input type="date" id="date">
@@ -151,16 +210,15 @@
       <div class="hint">מה קרה? איפה היית? מי היה שם? נסה לתאר את המצב בצורה פשוטה ועובדתית.</div>
       <textarea id="situation"></textarea>
 
-      <label>מחשבות שעלו אוטומטית</label>
+      <label>מחשבות אוטומטיות</label>
       <div class="hint">אילו מחשבות קפצו לך לראש באותו רגע?</div>
       <textarea id="autoThoughts"></textarea>
 
-      <label>רגשות שעלו אוטומטית</label>
-      <div class="hint">מה הרגשת באותו רגע? למשל לחץ, כעס, עצב, בושה, פחד, אשמה או בלבול.</div>
+      <label>רגשות אוטומטיים</label>
+      <div class="hint">מה הרגשת באותו רגע?</div>
       <textarea id="autoFeelings"></textarea>
 
       <label>עוצמת הרגש 0–100</label>
-      <div class="hint">כמה חזק הרגש הורגש באותו רגע?</div>
       <input type="number" id="autoFeelingIntensity" min="0" max="100" placeholder="לדוגמה: 80">
 
       <label>התנהגות אוטומטית</label>
@@ -168,19 +226,18 @@
       <textarea id="autoBehavior"></textarea>
 
       <label>תוצאה</label>
-      <div class="hint">מה הייתה התוצאה של התגובה הזו? איך זה השפיע עליך או על הסיטואציה?</div>
+      <div class="hint">מה הייתה התוצאה של התגובה הזו?</div>
       <textarea id="autoResult"></textarea>
     </div>
 
-    <div class="section-alt">
-      <h2>מבט נוסף על אותו מצב</h2>
+    <div class="section alt">
+      <h2>האפשרות האלטרנטיבית</h2>
 
       <label>רגשות אלטרנטיביים</label>
       <div class="hint">אילו רגשות נוספים אפשר לזהות או לתת להם מקום?</div>
       <textarea id="altFeelings"></textarea>
 
       <label>עוצמת הרגש האלטרנטיבי 0–100</label>
-      <div class="hint">כמה חזק הרגש מרגיש עכשיו אחרי המבט הנוסף?</div>
       <input type="number" id="altFeelingIntensity" min="0" max="100" placeholder="לדוגמה: 40">
 
       <label>התנהגות אלטרנטיבית</label>
@@ -198,7 +255,32 @@
       <button class="danger" onclick="clearForm()">נקה טופס</button>
     </div>
 
-    <div id="output"></div>
+    <div id="output">
+      <h2 class="summary-title">סיכום מפת מחשבה</h2>
+
+      <div class="summary-grid">
+        <div class="card auto-card">
+          <h3>התגובה האוטומטית</h3>
+          <div class="item"><strong>תאריך</strong><div id="cardDate"></div></div>
+          <div class="item"><strong>תיאור המצב</strong><div id="cardSituation"></div></div>
+          <div class="item"><strong>מחשבות אוטומטיות</strong><div id="cardAutoThoughts"></div></div>
+          <div class="item"><strong>רגשות אוטומטיים</strong><div id="cardAutoFeelings"></div></div>
+          <div class="item"><strong>עוצמת הרגש</strong><div id="cardAutoIntensity"></div></div>
+          <div class="item"><strong>התנהגות אוטומטית</strong><div id="cardAutoBehavior"></div></div>
+          <div class="item"><strong>תוצאה</strong><div id="cardAutoResult"></div></div>
+        </div>
+
+        <div class="card alt-card">
+          <h3>האפשרות האלטרנטיבית</h3>
+          <div class="item"><strong>רגשות אלטרנטיביים</strong><div id="cardAltFeelings"></div></div>
+          <div class="item"><strong>עוצמת הרגש האלטרנטיבי</strong><div id="cardAltIntensity"></div></div>
+          <div class="item"><strong>התנהגות אלטרנטיבית</strong><div id="cardAltBehavior"></div></div>
+          <div class="item"><strong>תוצאה אלטרנטיבית</strong><div id="cardAltResult"></div></div>
+        </div>
+      </div>
+
+      <div class="full-summary" id="copyText"></div>
+    </div>
 
     <div class="save-note">
       הטופס נשמר אוטומטית על המכשיר הזה בלבד.
@@ -224,31 +306,44 @@
       return document.getElementById(id).value || "לא מולא";
     }
 
+    function setText(id, value) {
+      document.getElementById(id).innerText = value;
+    }
+
     function saveData() {
       const data = {};
       fields.forEach(id => {
         data[id] = document.getElementById(id).value;
       });
-      localStorage.setItem("mabatNosafData", JSON.stringify(data));
+      localStorage.setItem("mindMapData", JSON.stringify(data));
     }
 
     function loadData() {
-      const saved = localStorage.getItem("mabatNosafData");
+      const saved = localStorage.getItem("mindMapData");
       if (!saved) return;
 
       const data = JSON.parse(saved);
       fields.forEach(id => {
-        if (data[id]) {
-          document.getElementById(id).value = data[id];
-        }
+        if (data[id]) document.getElementById(id).value = data[id];
       });
     }
 
     function generateSummary() {
+      setText("cardDate", getValue("date"));
+      setText("cardSituation", getValue("situation"));
+      setText("cardAutoThoughts", getValue("autoThoughts"));
+      setText("cardAutoFeelings", getValue("autoFeelings"));
+      setText("cardAutoIntensity", getValue("autoFeelingIntensity") + "/100");
+      setText("cardAutoBehavior", getValue("autoBehavior"));
+      setText("cardAutoResult", getValue("autoResult"));
+
+      setText("cardAltFeelings", getValue("altFeelings"));
+      setText("cardAltIntensity", getValue("altFeelingIntensity") + "/100");
+      setText("cardAltBehavior", getValue("altBehavior"));
+      setText("cardAltResult", getValue("altResult"));
+
       const summary =
-`━━━━━━━━━━━━━━
-מה עבר עליי ברגע הזה?
-━━━━━━━━━━━━━━
+`סיכום מפת מחשבה
 
 תאריך:
 ${getValue("date")}
@@ -256,10 +351,12 @@ ${getValue("date")}
 תיאור המצב:
 ${getValue("situation")}
 
-מחשבות שעלו אוטומטית:
+התגובה האוטומטית
+
+מחשבות אוטומטיות:
 ${getValue("autoThoughts")}
 
-רגשות שעלו אוטומטית:
+רגשות אוטומטיים:
 ${getValue("autoFeelings")}
 
 עוצמת הרגש:
@@ -272,9 +369,7 @@ ${getValue("autoBehavior")}
 ${getValue("autoResult")}
 
 
-━━━━━━━━━━━━━━
-מבט נוסף על אותו מצב
-━━━━━━━━━━━━━━
+האפשרות האלטרנטיבית
 
 רגשות אלטרנטיביים:
 ${getValue("altFeelings")}
@@ -286,17 +381,14 @@ ${getValue("altFeelingIntensity")}/100
 ${getValue("altBehavior")}
 
 תוצאה אלטרנטיבית:
-${getValue("altResult")}
-`;
+${getValue("altResult")}`;
 
-      const output = document.getElementById("output");
-      output.innerText = summary;
-      output.style.display = "block";
+      setText("copyText", summary);
+      document.getElementById("output").style.display = "block";
     }
 
     function copySummary() {
-      const text = document.getElementById("output").innerText;
-
+      const text = document.getElementById("copyText").innerText;
       if (!text) {
         alert("קודם לחץ על צור סיכום");
         return;
@@ -313,13 +405,12 @@ ${getValue("altResult")}
         document.getElementById(id).value = "";
       });
 
-      localStorage.removeItem("mabatNosafData");
+      localStorage.removeItem("mindMapData");
       document.getElementById("output").style.display = "none";
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       loadData();
-
       fields.forEach(id => {
         document.getElementById(id).addEventListener("input", saveData);
       });
