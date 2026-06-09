@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מפת מחשבה</title>
+  <title>מבט נוסף</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -25,6 +26,7 @@
     h1 {
       text-align: center;
       margin-bottom: 8px;
+      color: #1f2937;
     }
 
     .subtitle {
@@ -34,17 +36,25 @@
       line-height: 1.6;
     }
 
-    .section {
-      background: #fafafa;
-      border: 1px solid #e0e0e0;
-      border-radius: 14px;
+    .section-auto {
+      background: #eef5ff;
+      border: 1px solid #cfe0ff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .section-alt {
+      background: #eefcf4;
+      border: 1px solid #ccefd9;
+      border-radius: 16px;
       padding: 20px;
       margin-top: 22px;
     }
 
     h2 {
       margin-top: 0;
-      color: #234;
+      color: #243447;
     }
 
     label {
@@ -69,6 +79,7 @@
       border: 1px solid #ccc;
       font-size: 16px;
       font-family: Arial, sans-serif;
+      background: #ffffff;
     }
 
     textarea {
@@ -103,7 +114,7 @@
 
     #output {
       margin-top: 24px;
-      background: #eef4ff;
+      background: #f7f9ff;
       border: 1px solid #cddcff;
       border-radius: 14px;
       padding: 18px;
@@ -123,13 +134,14 @@
 
 <body>
   <div class="container">
-    <h1>מפת מחשבה</h1>
+    <h1>מבט נוסף</h1>
+
     <div class="subtitle">
       כלי קצר להתבוננות על מצב, מחשבות, רגשות, התנהגות ותוצאה.<br>
       אפשר למלא לבד, ובהמשך להשלים יחד עם המטפל.
     </div>
 
-    <div class="section">
+    <div class="section-auto">
       <h2>מה עבר עליי ברגע הזה?</h2>
 
       <label>תאריך</label>
@@ -147,6 +159,10 @@
       <div class="hint">מה הרגשת באותו רגע? למשל לחץ, כעס, עצב, בושה, פחד, אשמה או בלבול.</div>
       <textarea id="autoFeelings"></textarea>
 
+      <label>עוצמת הרגש 0–100</label>
+      <div class="hint">כמה חזק הרגש הורגש באותו רגע?</div>
+      <input type="number" id="autoFeelingIntensity" min="0" max="100" placeholder="לדוגמה: 80">
+
       <label>התנהגות אוטומטית</label>
       <div class="hint">איך הגבת בפועל? מה עשית, אמרת, או נמנעת מלעשות?</div>
       <textarea id="autoBehavior"></textarea>
@@ -156,12 +172,16 @@
       <textarea id="autoResult"></textarea>
     </div>
 
-    <div class="section">
+    <div class="section-alt">
       <h2>מבט נוסף על אותו מצב</h2>
 
       <label>רגשות אלטרנטיביים</label>
       <div class="hint">אילו רגשות נוספים אפשר לזהות או לתת להם מקום?</div>
       <textarea id="altFeelings"></textarea>
+
+      <label>עוצמת הרגש האלטרנטיבי 0–100</label>
+      <div class="hint">כמה חזק הרגש מרגיש עכשיו אחרי המבט הנוסף?</div>
+      <input type="number" id="altFeelingIntensity" min="0" max="100" placeholder="לדוגמה: 40">
 
       <label>התנהגות אלטרנטיבית</label>
       <div class="hint">איזו תגובה אחרת הייתה יכולה להיות אפשרית, גם אם לא מושלמת?</div>
@@ -191,9 +211,11 @@
       "situation",
       "autoThoughts",
       "autoFeelings",
+      "autoFeelingIntensity",
       "autoBehavior",
       "autoResult",
       "altFeelings",
+      "altFeelingIntensity",
       "altBehavior",
       "altResult"
     ];
@@ -207,11 +229,11 @@
       fields.forEach(id => {
         data[id] = document.getElementById(id).value;
       });
-      localStorage.setItem("mindmapJournalData", JSON.stringify(data));
+      localStorage.setItem("mabatNosafData", JSON.stringify(data));
     }
 
     function loadData() {
-      const saved = localStorage.getItem("mindmapJournalData");
+      const saved = localStorage.getItem("mabatNosafData");
       if (!saved) return;
 
       const data = JSON.parse(saved);
@@ -224,7 +246,9 @@
 
     function generateSummary() {
       const summary =
-`סיכום מפת מחשבה
+`━━━━━━━━━━━━━━
+מה עבר עליי ברגע הזה?
+━━━━━━━━━━━━━━
 
 תאריך:
 ${getValue("date")}
@@ -232,13 +256,14 @@ ${getValue("date")}
 תיאור המצב:
 ${getValue("situation")}
 
-מה עבר עליי ברגע הזה:
-
 מחשבות שעלו אוטומטית:
 ${getValue("autoThoughts")}
 
 רגשות שעלו אוטומטית:
 ${getValue("autoFeelings")}
+
+עוצמת הרגש:
+${getValue("autoFeelingIntensity")}/100
 
 התנהגות אוטומטית:
 ${getValue("autoBehavior")}
@@ -247,21 +272,22 @@ ${getValue("autoBehavior")}
 ${getValue("autoResult")}
 
 
-מבט נוסף על אותו מצב:
+━━━━━━━━━━━━━━
+מבט נוסף על אותו מצב
+━━━━━━━━━━━━━━
 
 רגשות אלטרנטיביים:
 ${getValue("altFeelings")}
+
+עוצמת הרגש האלטרנטיבי:
+${getValue("altFeelingIntensity")}/100
 
 התנהגות אלטרנטיבית:
 ${getValue("altBehavior")}
 
 תוצאה אלטרנטיבית:
 ${getValue("altResult")}
-
-
-סיכום כללי:
-במצב שתואר, עלו מחשבות, רגשות והתנהגויות אוטומטיות שהובילו לתוצאה מסוימת.
-לאחר מכן נבדקה אפשרות להתבונן על אותו מצב מזווית נוספת, ולבחון רגשות, התנהגות ותוצאה אלטרנטיביים.`;
+`;
 
       const output = document.getElementById("output");
       output.innerText = summary;
@@ -270,6 +296,7 @@ ${getValue("altResult")}
 
     function copySummary() {
       const text = document.getElementById("output").innerText;
+
       if (!text) {
         alert("קודם לחץ על צור סיכום");
         return;
@@ -286,17 +313,17 @@ ${getValue("altResult")}
         document.getElementById(id).value = "";
       });
 
-      localStorage.removeItem("mindmapJournalData");
+      localStorage.removeItem("mabatNosafData");
       document.getElementById("output").style.display = "none";
     }
 
-    fields.forEach(id => {
-      document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", () => {
+      loadData();
+
+      fields.forEach(id => {
         document.getElementById(id).addEventListener("input", saveData);
       });
     });
-
-    loadData();
   </script>
 </body>
 </html>
